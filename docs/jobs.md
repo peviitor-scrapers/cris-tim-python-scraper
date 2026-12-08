@@ -10,11 +10,11 @@
 | Location | JUD. PRAHOVA, SAT FILIPEŞTII DE PĂDURE COM. FILIPEŞTII DE PĂDURE, STR. GĂRII, NR.661 |
 | Website | [https://cristim.ro](https://cristim.ro) |
 | Careers | [https://cariere.cristim.ro/](https://cariere.cristim.ro/) |
-| Last Scraped | 2026-12-07 |
+| Last Scraped | 2026-12-08 |
 
 ## Current Job Listings (3)
 
-_Generated: 2026-12-07T17:39:45.268804+00:00_
+_Generated: 2026-12-08T17:17:31.885362+00:00_
 
 ### Bucureşti
 
