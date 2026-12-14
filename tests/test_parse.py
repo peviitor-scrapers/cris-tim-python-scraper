@@ -9,6 +9,7 @@ from scraper.parse import (
     parse_deadline,
     parse_listing,
     slugify,
+    title_from_url_slug,
     validate_ro_locations,
 )
 
@@ -103,6 +104,49 @@ class TestParseListingHappyPath:
         # default config ships .dmach-grid-item — invalid CSS, must be skipped
         result = parse_listing("<main><div class='job'><h3 class='job__title'>X</h3></div></main>")
         assert isinstance(result, list)
+
+
+class TestParseListingTitleFromUrl:
+    """cariere.cristim.ro (Dec 2026) dropped the job title from its cards: the
+    card heading is the city *category* link and the job is only identifiable
+    by its permalink. With ``jobTitleFromUrl`` the parser must take the real
+    job permalink (not the category link) and title it from the slug."""
+
+    SEL = {
+        "jobArticle": [".dmach-grid-item[data-posttype='cariere']"],
+        "jobTitle": [".dmach-post-title a"],
+        "jobMeta": [".dmach-acf-value"],
+        "jobUrl": ["a[href*='/cariere/']"],
+        "jobTitleFromUrl": True,
+    }
+
+    def test_one_item_per_job_card_with_real_permalink(self, fixture_html):
+        items = parse_listing(fixture_html("listing_cristim_category_cards.html"), self.SEL)
+        assert [i["url"] for i in items] == [
+            "https://cariere.cristim.ro/cariere/bucuresti/junior-key-account-manager-export/",
+            "https://cariere.cristim.ro/cariere/filipestii-de-padure/controlor-calitate-fabrica-recunostinta-2-posturi-disponibile/",
+            "https://cariere.cristim.ro/cariere/mogosoaia/operator-depozit/",
+        ]
+        assert all("cariere_category" not in i["url"] for i in items)
+
+    def test_titles_come_from_slug_not_category_heading(self, fixture_html):
+        items = parse_listing(fixture_html("listing_cristim_category_cards.html"), self.SEL)
+        assert [i["title"] for i in items] == [
+            "Junior Key Account Manager Export",
+            "Controlor Calitate Fabrica Recunostinta 2 Posturi Disponibile",
+            "Operator Depozit",
+        ]
+
+    def test_shipped_config_parses_fixture(self, fixture_html):
+        # parse_listing() with no selectors uses config/scraper.json
+        items = parse_listing(fixture_html("listing_cristim_category_cards.html"))
+        assert len(items) == 3
+        assert "Bucureşti" not in [i["title"] for i in items]
+
+    def test_title_from_url_slug(self):
+        assert title_from_url_slug("https://x/cariere/bucuresti/inginer-constructii/") == "Inginer Constructii"
+        assert title_from_url_slug("https://x/a/sef-depozit?utm=1") == "Sef Depozit"
+        assert title_from_url_slug(None) is None
 
 
 class TestParseListingSelfHealing:

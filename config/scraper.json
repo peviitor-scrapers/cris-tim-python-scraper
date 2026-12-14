@@ -19,7 +19,9 @@
     "jobArchive": "https://cariere.cristim.ro/cariere/"
   },
   "selectors": {
-    "jobArticle": [".dmach-grid-item", "[class*='job']", ".vacancy, .position, .listing-item"],
+    "jobArticle": [".dmach-grid-item[data-posttype='cariere']", "[class*='job']", ".vacancy, .position, .listing-item"],
+    "jobUrl": ["a[href*='/cariere/']"],
+    "jobTitleFromUrl": true,
     "jobTitle": [".dmach-post-title a", "h1, h2, h3, h4", "[itemprop='title'], [aria-label]", "a"],
     "jobMeta": [".dmach-acf-value", "p, .meta, [class*='deadline']"]
   }
