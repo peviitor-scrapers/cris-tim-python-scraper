@@ -13,8 +13,9 @@
   "defaultLocation": ["Bucuresti"],
   "defaultWorkmode": "on-site",
   "ownJobUrlPrefix": "https://cariere.cristim.ro/cariere/",
+  "jobPermalinkPattern": "/cariere/[^/]+/[^/]+/?$",
   "sources": {
-    "sitemap": "",
+    "sitemap": "https://cariere.cristim.ro/wp-sitemap-posts-cariere-1.xml",
     "listing": "https://cariere.cristim.ro/",
     "jobArchive": "https://cariere.cristim.ro/cariere/"
   },

@@ -46,7 +46,12 @@ try:
     _JOB_PATH = urlparse(OWN_URL_PREFIX).path.rstrip("/") + "/"
 except Exception:  # noqa: BLE001
     _JOB_PATH = "/"
-_JOB_PERMALINK_RX = re.compile(re.escape(_JOB_PATH) + r"[^/]+/?$")
+# Default: one segment under the job path ("/jobs/<slug>/"). Sites that nest
+# permalinks deeper (cariere.cristim.ro: "/cariere/<city>/<slug>/") set
+# ``jobPermalinkPattern`` (a regex searched against each sitemap <loc>).
+_JOB_PERMALINK_RX = re.compile(
+    scraper.get("jobPermalinkPattern") or (re.escape(_JOB_PATH) + r"[^/]+/?$")
+)
 
 try:
     _CAREERS_SOURCE = urlparse(scraper["sources"]["listing"]).netloc or "careers-site"
