@@ -14,7 +14,7 @@
 
 ## Current Job Listings (16)
 
-_Generated: 2026-12-14T18:18:39.288398+00:00_
+_Generated: 2026-12-14T23:38:17.351194+00:00_
 
 ### Junior Key Account Manager Export
 
