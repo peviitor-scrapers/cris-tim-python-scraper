@@ -159,6 +159,19 @@ def _clean_title(raw: str | None) -> str | None:
     return text or None
 
 
+def title_from_url_slug(url: str | None) -> str | None:
+    """Human-readable title from a permalink's last path segment, e.g.
+    ``.../bucuresti/junior-key-account-manager-export/`` ->
+    ``"Junior Key Account Manager Export"``. ``None`` when there's no slug."""
+    if not url:
+        return None
+    slug = str(url).split("?", 1)[0].split("#", 1)[0].rstrip("/").rsplit("/", 1)[-1]
+    words = [w for w in re.split(r"[-_]+", slug) if w]
+    if not words:
+        return None
+    return " ".join(w if w.isdigit() else w.capitalize() for w in words)
+
+
 def parse_listing(html: str, selectors: dict | None = None) -> list[dict]:
     """Parse the open-positions page into ``{title, expirationdate, url}``
     items, self-healing through the selector cascade (default:
@@ -208,7 +221,27 @@ def parse_listing(html: str, selectors: dict | None = None) -> list[dict]:
         return items
 
     title_primary = sel["jobTitle"][0] if isinstance(sel["jobTitle"], list) else sel["jobTitle"]
+    title_from_url = bool(sel.get("jobTitleFromUrl"))
     for i, scope in enumerate(articles.scopes):
+        if title_from_url:
+            # Some listings no longer print the job title inside the card at
+            # all (cariere.cristim.ro, Dec 2026: each card's heading is the
+            # *city category*, the only job-specific data is the permalink).
+            # Opt-in via config: derive the title from the permalink slug.
+            url = scope.href(sel.get("jobUrl")).value
+            title = title_from_url_slug(url)
+            if not title:
+                continue
+            meta = scope.text(sel["jobMeta"]).value
+            deadline = parse_deadline(meta) or parse_deadline(scope.full_text())
+            key = _dedupe_key(title, url)
+            if key in seen:
+                continue
+            seen.add(key)
+            strategies.add("url-slug")
+            items.append({"title": title, "expirationdate": deadline, "url": url})
+            continue
+
         match = first_match(
             f"title[{i}]",
             [
