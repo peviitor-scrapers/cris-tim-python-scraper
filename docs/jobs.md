@@ -10,11 +10,11 @@
 | Location | JUD. PRAHOVA, SAT FILIPEŞTII DE PĂDURE COM. FILIPEŞTII DE PĂDURE, STR. GĂRII, NR.661 |
 | Website | [https://cristim.ro](https://cristim.ro) |
 | Careers | [https://cariere.cristim.ro/](https://cariere.cristim.ro/) |
-| Last Scraped | 2026-12-14 |
+| Last Scraped | 2026-12-16 |
 
 ## Current Job Listings (16)
 
-_Generated: 2026-12-14T23:38:17.351194+00:00_
+_Generated: 2026-12-16T01:39:26.818359+00:00_
 
 ### Junior Key Account Manager Export
 
